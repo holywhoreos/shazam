@@ -22,9 +22,9 @@ Check out the [CHANGELOG](CHANGELOG.md) for detailed updates and fixes.
 
 ---
 
-## 🎉 Shazaam 3.25 Released
+## 🎉 Shazaam 1.0.0 Released
 
-Shazaam 3.25 brings powerful new features and significant improvements to enhance your development workflow!
+Shazaam 1.0.0 brings powerful new features and significant improvements to enhance your development workflow!
 
 - **Message Queueing** - Queue multiple messages while shazaam is working, allowing you to continue planning your workflow without interruption.
 - **Custom Slash Commands** - Create personalized slash commands for quick access to frequently used prompts and workflows, with full UI management.
