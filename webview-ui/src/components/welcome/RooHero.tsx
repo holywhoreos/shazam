@@ -19,7 +19,7 @@ const RooHero = () => {
 					maskSize: "contain",
 				}}
 				className="mx-auto">
-				<img src={imagesBaseUri + "/new-icon.png"} alt="New icon" className="h-32 opacity-0" />
+				<img src={imagesBaseUri + "/new-icon.png"} alt="New icon" className="h-24 opacity-0" />
 			</div>
 		</div>
 	)

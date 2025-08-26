@@ -489,3 +489,52 @@ COMPARISON:
 - `turbo run build --force` → Full clean rebuild (ignores cache)
 
 For your current text-only changes, `turbo run build` will be significantly faster than using --force.
+
+ROO LOGO REPLACEMENT COMPLETED - 2025-08-26
+
+✅ COMPLETED TASKS:
+1. ✅ Found the home screen component (RooHero.tsx) that displays the roo logo
+2. ✅ Located the current roo logo asset at src/assets/images/roo-logo.svg
+3. ✅ Copied the new icon from /home/Agent1/Desktop/SharedData/icons_branding/icon.png to src/assets/images/new-icon.png
+4. ✅ Updated RooHero.tsx to use the new icon:
+   - Changed WebkitMaskImage and maskImage references from roo-logo.svg to new-icon.png
+   - Updated img src reference from roo-logo.svg to new-icon.png
+   - Increased image size from h-8 to h-32 to match original roo logo size
+5. ✅ Created a new Git branch called "begin-reskin"
+6. ✅ Committed changes with message "Replace roo logo with new icon on home screen"
+7. ✅ Pushed the branch to GitHub at https://github.com/holywhoreos/shazam/pull/new/begin-reskin
+
+📋 CHANGES MADE:
+- Modified webview-ui/src/components/welcome/RooHero.tsx to use new-icon.png instead of roo-logo.svg
+- Increased icon size from h-8 to h-32 for better visibility
+- Added new icon asset to src/assets/images/new-icon.png
+
+🔗 GITHUB BRANCH:
+- Branch: begin-reskin
+- Pull Request URL: https://github.com/holywhoreos/shazam/pull/new/begin-reskin
+- Status: Successfully pushed and ready for review
+
+🎯 NEXT STEPS:
+- Review the changes in the pull request
+- Test the new icon size and appearance in the actual extension
+- Continue with additional reskinning tasks if needed
+
+TEXT REPLACEMENT TASK - 2025-08-26
+
+Task: Remove "We recommend using an LLM Router:" and replace it with "To do its magic, Shazam needs an API key."
+
+ANALYSIS:
+- Need to find where the text "We recommend using an LLM Router:" appears
+- This text is likely in the welcome/onboarding screen
+- The replacement text "To do its magic, Shazam needs an API key." already exists in the welcome.json file
+
+PLAN:
+1. Search for the exact text "We recommend using an LLM Router:" in the codebase
+2. Locate the specific file and line where this text appears
+3. Replace it with the new text
+4. Test the changes
+
+NEXT STEPS:
+- Search for the target text across all files
+- Apply the replacement
+- Rebuild and test if necessary

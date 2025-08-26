@@ -1,5 +1,5 @@
 {
-	"greeting": "Welcome to Shazam!",
+	"greeting": "Welcome to Shazaam!",
 	"task": {
 		"title": "Task",
 		"expand": "Expand task",
@@ -121,7 +121,7 @@
 		"title": "Modes",
 		"marketplace": "Mode Marketplace",
 		"settings": "Mode Settings",
-		"description": "Specialized personas that tailor Shazam's behavior.",
+		"description": "Specialized personas that tailor Shazaam's behavior.",
 		"searchPlaceholder": "Search modes...",
 		"noResults": "No results found"
 	},
@@ -273,12 +273,12 @@
 		"disabledAriaLabel": "Auto-approval disabled - select options first"
 	},
 	"announcement": {
-		"title": "🎉 Shazam {{version}} Released",
+		"title": "🎉 Shazaam {{version}} Released",
 		"stealthModel": {
 			"feature": "<bold>Limited-time FREE stealth model</bold> - A blazing fast reasoning model that excels at agentic coding with a 262k context window, available through Roo Code Cloud.",
 			"note": "(Note: prompts and completions are logged by the model creator to improve the model)",
-			"connectButton": "Connect to Shazam Cloud",
-			"selectModel": "Select <code>shazam/sonic</code> from the Shazam Cloud provider in<br/><settingsLink>Settings</settingsLink> to get started"
+			"connectButton": "Connect to Shazaam Cloud",
+			"selectModel": "Select <code>shazam/sonic</code> from the Shazaam Cloud provider in<br/><settingsLink>Settings</settingsLink> to get started"
 		}
 	},
 	"reasoning": {
@@ -291,7 +291,7 @@
 		"countdownDisplay": "{{count}}s"
 	},
 	"browser": {
-		"shazamWantsToUse": "Shazam wants to use the browser:",
+		"shazamWantsToUse": "Shazaam wants to use the browser:",
 		"consoleLogs": "Console Logs",
 		"noNewLogs": "(No new logs)",
 		"screenshot": "Browser screenshot",
@@ -351,7 +351,7 @@
 		"ariaLabel": "Version {{version}} - Click to view release notes"
 	},
 	"shazamCloudCTA": {
-		"title": "Shazam Cloud is evolving!",
+		"title": "Shazaam Cloud is evolving!",
 		"description": "Run Shazamote agents in the cloud, access your tasks from anywhere, collaborate with others, and more.",
 		"joinWaitlist": "Sign up to get the latest updates."
 	},

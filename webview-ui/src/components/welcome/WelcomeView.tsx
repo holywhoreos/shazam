@@ -51,16 +51,6 @@ const WelcomeView = () => {
 		<Tab>
 			<TabContent className="flex flex-col gap-5 p-16">
 				<RooHero />
-				<h2 className="mt-0 mb-0">{t("welcome:greeting")}</h2>
-
-				<div className="font-bold">
-					<p>
-						<Trans i18nKey="welcome:introduction" />
-					</p>
-					<p>
-						<Trans i18nKey="welcome:chooseProvider" />
-					</p>
-				</div>
 
 				<div className="mb-4">
 					<p className="font-bold mt-0">{t("welcome:startRouter")}</p>
