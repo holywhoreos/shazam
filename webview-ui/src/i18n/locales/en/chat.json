@@ -1,5 +1,5 @@
 {
-	"greeting": "Welcome to Roo Code!",
+	"greeting": "Welcome to Shazam!",
 	"task": {
 		"title": "Task",
 		"expand": "Expand task",
@@ -96,7 +96,7 @@
 	"scrollToBottom": "Scroll to bottom of chat",
 	"about": "Generate, refactor, and debug code with AI assistance. Check out our <DocsLink>documentation</DocsLink> to learn more.",
 	"onboarding": "Your task list in this workspace is empty.",
-	"rooTips": {
+	"shazamTips": {
 		"boomerangTasks": {
 			"title": "Task Orchestration",
 			"description": "Split tasks into smaller, manageable parts"
@@ -121,7 +121,7 @@
 		"title": "Modes",
 		"marketplace": "Mode Marketplace",
 		"settings": "Mode Settings",
-		"description": "Specialized personas that tailor Roo's behavior.",
+		"description": "Specialized personas that tailor Shazam's behavior.",
 		"searchPlaceholder": "Search modes...",
 		"noResults": "No results found"
 	},
@@ -273,12 +273,12 @@
 		"disabledAriaLabel": "Auto-approval disabled - select options first"
 	},
 	"announcement": {
-		"title": "🎉 Roo Code {{version}} Released",
+		"title": "🎉 Shazam {{version}} Released",
 		"stealthModel": {
 			"feature": "<bold>Limited-time FREE stealth model</bold> - A blazing fast reasoning model that excels at agentic coding with a 262k context window, available through Roo Code Cloud.",
 			"note": "(Note: prompts and completions are logged by the model creator to improve the model)",
-			"connectButton": "Connect to Roo Code Cloud",
-			"selectModel": "Select <code>roo/sonic</code> from the Roo Code Cloud provider in<br/><settingsLink>Settings</settingsLink> to get started"
+			"connectButton": "Connect to Shazam Cloud",
+			"selectModel": "Select <code>shazam/sonic</code> from the Shazam Cloud provider in<br/><settingsLink>Settings</settingsLink> to get started"
 		}
 	},
 	"reasoning": {
@@ -291,7 +291,7 @@
 		"countdownDisplay": "{{count}}s"
 	},
 	"browser": {
-		"rooWantsToUse": "Roo wants to use the browser:",
+		"shazamWantsToUse": "Shazam wants to use the browser:",
 		"consoleLogs": "Console Logs",
 		"noNewLogs": "(No new logs)",
 		"screenshot": "Browser screenshot",
@@ -350,9 +350,9 @@
 	"versionIndicator": {
 		"ariaLabel": "Version {{version}} - Click to view release notes"
 	},
-	"rooCloudCTA": {
-		"title": "Roo Code Cloud is evolving!",
-		"description": "Run Roomote agents in the cloud, access your tasks from anywhere, collaborate with others, and more.",
+	"shazamCloudCTA": {
+		"title": "Shazam Cloud is evolving!",
+		"description": "Run Shazamote agents in the cloud, access your tasks from anywhere, collaborate with others, and more.",
 		"joinWaitlist": "Sign up to get the latest updates."
 	},
 	"command": {
