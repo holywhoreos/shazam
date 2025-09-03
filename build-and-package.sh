@@ -26,21 +26,34 @@ if pnpm run build > /dev/null 2>&1; then
         
         echo "🎉 Done!"
         
-        # Play cash register sound (suppress verbose output)
+        # Play cash register sound (completely suppress all output)
         if command -v ffmpeg &> /dev/null; then
-            ffmpeg -i ~/Downloads/money2.mp3 -f wav -acodec pcm_u8 -ar 8000 - | aplay -q 2>/dev/null || ffmpeg -i ~/Downloads/money.mp3 -f wav -acodec pcm_u8 -ar 8000 - | aplay -q 2>/dev/null || echo -e "\a" > /dev/null 2>&1
+            ffmpeg -log level error -i ~/Downloads/money2.mp3 -f wav -acodec pcm_u8 -ar 8000 - | aplay -q 2>/dev/null || \
+            ffmpeg -log level error -i ~/Downloads/money.mp3 -f wav -acodec pcm_u8 -ar 8000 - | aplay -q 2>/dev/null || \
+            echo -e "\a" > /dev/null 2>&1
         elif command -v ffplay &> /dev/null; then
-            ffplay -nodisp -autoexit ~/Downloads/money2.mp3 2>/dev/null || ffplay -nodisp -autoexit ~/Downloads/money.mp3 2>/dev/null || echo -e "\a" > /dev/null 2>&1
+            ffplay -nodisp -autoexit -loglevel quiet ~/Downloads/money2.mp3 2>/dev/null || \
+            ffplay -nodisp -autoexit -loglevel quiet ~/Downloads/money.mp3 2>/dev/null || \
+            echo -e "\a" > /dev/null 2>&1
         elif command -v mpv &> /dev/null; then
-            mpv --no-video --really-quiet ~/Downloads/money2.mp3 2>/dev/null || mpv --no-video --really-quiet ~/Downloads/money.mp3 2>/dev/null || echo -e "\a" > /dev/null 2>&1
+            mpv --no-video --really-quiet --log-level=error ~/Downloads/money2.mp3 2>/dev/null || \
+            mpv --no-video --really-quiet --log-level=error ~/Downloads/money.mp3 2>/dev/null || \
+            echo -e "\a" > /dev/null 2>&1
         elif command -v cvlc &> /dev/null; then
-            cvlc --intf dummy --play-and-exit ~/Downloads/money2.mp3 2>/dev/null || cvlc --intf dummy --play-and-exit ~/Downloads/money.mp3 2>/dev/null || echo -e "\a" > /dev/null 2>&1
+            cvlc --intf dummy --play-and-exit --quiet ~/Downloads/money2.mp3 2>/dev/null || \
+            cvlc --intf dummy --play-and-exit --quiet ~/Downloads/money.mp3 2>/dev/null || \
+            echo -e "\a" > /dev/null 2>&1
         elif command -v paplay &> /dev/null; then
-            paplay /usr/share/sounds/freedesktop/stereo/complete.oga 2>/dev/null || echo -e "\a" > /dev/null 2>&1
+            paplay /usr/share/sounds/freedesktop/stereo/complete.oga 2>/dev/null || \
+            echo -e "\a" > /dev/null 2>&1
         elif command -v afplay &> /dev/null; then
-            afplay /System/Library/Sounds/CashRegister.aiff 2>/dev/null || afplay /System/Library/Sounds/Ping.aiff 2>/dev/null || echo -e "\a" > /dev/null 2>&1
+            afplay /System/Library/Sounds/CashRegister.aiff 2>/dev/null || \
+            afplay /System/Library/Sounds/Ping.aiff 2>/dev/null || \
+            echo -e "\a" > /dev/null 2>&1
         elif command -v aplay &> /dev/null; then
-            aplay /usr/share/sounds/alsa/Front_Center.wav 2>/dev/null || aplay /usr/share/sounds/alsa/Front_Right.wav 2>/dev/null || echo -e "\a" > /dev/null 2>&1
+            aplay /usr/share/sounds/alsa/Front_Center.wav 2>/dev/null || \
+            aplay /usr/share/sounds/alsa/Front_Right.wav 2>/dev/null || \
+            echo -e "\a" > /dev/null 2>&1
         else
             # Fallback to terminal bell
             echo -e "\a" > /dev/null 2>&1
