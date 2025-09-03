@@ -5,49 +5,45 @@
 
 echo "Starting build process..."
 
-# Run the build command
-echo "Running pnpm run build..."
-if pnpm run build; then
-    echo "Build completed successfully!"
-    echo "Running pnpm run vsix..."
+# Run the build command (suppress verbose output)
+echo "🔨 Building..."
+if pnpm run build > /dev/null 2>&1; then
+    echo "✅ Build completed"
     
-    # Run the vsix packaging command
-    if pnpm run vsix; then
-        echo "VSIX packaging completed successfully!"
+    # Run the vsix packaging command (suppress verbose output)
+    echo "📦 Packaging..."
+    if pnpm run vsix > /dev/null 2>&1; then
+        echo "✅ VSIX packaged"
         
         # Add and commit changes as a save point (skip pre-commit hooks to avoid lint failures)
-        echo "Creating git commit as save point..."
+        echo "💾 Creating save point..."
         COMMIT_TIMESTAMP=$(date '+%Y-%m-%d %H:%M:%S')
-        echo "Timestamp: $COMMIT_TIMESTAMP"
-        if git add . && git commit -m "Build save point: $COMMIT_TIMESTAMP" --no-verify; then
-            echo "✅ Git commit created successfully!"
-            echo "Commit hash: $(git rev-parse HEAD)"
-            echo "To view this commit: git show HEAD"
+        if git add . && git commit -m "Build save point: $COMMIT_TIMESTAMP" --no-verify > /dev/null 2>&1; then
+            echo "✅ Save point created: $COMMIT_TIMESTAMP"
         else
-            echo "ℹ️  No changes to commit or commit failed"
+            echo "ℹ️  No changes to save"
         fi
         
-        echo "🎉 All tasks completed!"
+        echo "🎉 Done!"
         
-        # Play cash register sound
-        # Try different methods to play sound
+        # Play cash register sound (suppress verbose output)
         if command -v ffmpeg &> /dev/null; then
-            ffmpeg -i ~/Downloads/money2.mp3 -f wav -acodec pcm_u8 -ar 8000 - | aplay -q 2>/dev/null || ffmpeg -i ~/Downloads/money.mp3 -f wav -acodec pcm_u8 -ar 8000 - | aplay -q 2>/dev/null || echo -e "\a"
+            ffmpeg -i ~/Downloads/money2.mp3 -f wav -acodec pcm_u8 -ar 8000 - | aplay -q 2>/dev/null || ffmpeg -i ~/Downloads/money.mp3 -f wav -acodec pcm_u8 -ar 8000 - | aplay -q 2>/dev/null || echo -e "\a" > /dev/null 2>&1
         elif command -v ffplay &> /dev/null; then
-            ffplay -nodisp -autoexit ~/Downloads/money2.mp3 2>/dev/null || ffplay -nodisp -autoexit ~/Downloads/money.mp3 2>/dev/null || echo -e "\a"
+            ffplay -nodisp -autoexit ~/Downloads/money2.mp3 2>/dev/null || ffplay -nodisp -autoexit ~/Downloads/money.mp3 2>/dev/null || echo -e "\a" > /dev/null 2>&1
         elif command -v mpv &> /dev/null; then
-            mpv --no-video --really-quiet ~/Downloads/money2.mp3 2>/dev/null || mpv --no-video --really-quiet ~/Downloads/money.mp3 2>/dev/null || echo -e "\a"
+            mpv --no-video --really-quiet ~/Downloads/money2.mp3 2>/dev/null || mpv --no-video --really-quiet ~/Downloads/money.mp3 2>/dev/null || echo -e "\a" > /dev/null 2>&1
         elif command -v cvlc &> /dev/null; then
-            cvlc --intf dummy --play-and-exit ~/Downloads/money2.mp3 2>/dev/null || cvlc --intf dummy --play-and-exit ~/Downloads/money.mp3 2>/dev/null || echo -e "\a"
+            cvlc --intf dummy --play-and-exit ~/Downloads/money2.mp3 2>/dev/null || cvlc --intf dummy --play-and-exit ~/Downloads/money.mp3 2>/dev/null || echo -e "\a" > /dev/null 2>&1
         elif command -v paplay &> /dev/null; then
-            paplay /usr/share/sounds/freedesktop/stereo/complete.oga 2>/dev/null || echo -e "\a"
+            paplay /usr/share/sounds/freedesktop/stereo/complete.oga 2>/dev/null || echo -e "\a" > /dev/null 2>&1
         elif command -v afplay &> /dev/null; then
-            afplay /System/Library/Sounds/CashRegister.aiff 2>/dev/null || afplay /System/Library/Sounds/Ping.aiff 2>/dev/null || echo -e "\a"
+            afplay /System/Library/Sounds/CashRegister.aiff 2>/dev/null || afplay /System/Library/Sounds/Ping.aiff 2>/dev/null || echo -e "\a" > /dev/null 2>&1
         elif command -v aplay &> /dev/null; then
-            aplay /usr/share/sounds/alsa/Front_Center.wav 2>/dev/null || aplay /usr/share/sounds/alsa/Front_Right.wav 2>/dev/null || echo -e "\a"
+            aplay /usr/share/sounds/alsa/Front_Center.wav 2>/dev/null || aplay /usr/share/sounds/alsa/Front_Right.wav 2>/dev/null || echo -e "\a" > /dev/null 2>&1
         else
             # Fallback to terminal bell
-            echo -e "\a"
+            echo -e "\a" > /dev/null 2>&1
         fi
     else
         echo "❌ VSIX packaging failed!"
