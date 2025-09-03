@@ -17,8 +17,12 @@ if pnpm run build; then
         
         # Add and commit changes as a save point (skip pre-commit hooks to avoid lint failures)
         echo "Creating git commit as save point..."
-        if git add . && git commit -m "Build save point: $(date '+%Y-%m-%d %H:%M:%S')" --no-verify; then
+        COMMIT_TIMESTAMP=$(date '+%Y-%m-%d %H:%M:%S')
+        echo "Timestamp: $COMMIT_TIMESTAMP"
+        if git add . && git commit -m "Build save point: $COMMIT_TIMESTAMP" --no-verify; then
             echo "✅ Git commit created successfully!"
+            echo "Commit hash: $(git rev-parse HEAD)"
+            echo "To view this commit: git show HEAD"
         else
             echo "ℹ️  No changes to commit or commit failed"
         fi
