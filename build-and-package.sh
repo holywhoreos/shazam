@@ -28,8 +28,8 @@ if pnpm run build > /dev/null 2>&1; then
         
         # Play cash register sound (completely suppress all output)
         if command -v ffmpeg &> /dev/null; then
-            ffmpeg -log level error -i ~/Downloads/money2.mp3 -f wav -acodec pcm_u8 -ar 8000 - | aplay -q 2>/dev/null || \
-            ffmpeg -log level error -i ~/Downloads/money.mp3 -f wav -acodec pcm_u8 -ar 8000 - | aplay -q 2>/dev/null || \
+            ffmpeg -loglevel error -i ~/Downloads/money2.mp3 -f wav -acodec pcm_u8 -ar 8000 - | aplay -q 2>/dev/null || \
+            ffmpeg -loglevel error -i ~/Downloads/money.mp3 -f wav -acodec pcm_u8 -ar 8000 - | aplay -q 2>/dev/null || \
             echo -e "\a" > /dev/null 2>&1
         elif command -v ffplay &> /dev/null; then
             ffplay -nodisp -autoexit -loglevel quiet ~/Downloads/money2.mp3 2>/dev/null || \
