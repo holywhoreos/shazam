@@ -13,7 +13,7 @@
 		}
 	},
 	"chooseProvider": "",
-	"startRouter": "Shazaam needs an API key.",
+	"startRouter": "Shazaam can only cast spells when you bring an API key",
 	"startCustom": "Or use your provider API key:",
 	"telemetry": {
 		"title": "Help Improve Shazaam",
