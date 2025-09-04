@@ -1,5 +1,5 @@
 {
-	"name": "shazaam",
+	"name": "roo-cline",
 	"displayName": "%extension.displayName%",
 	"description": "%extension.description%",
 	"publisher": "BlueBeamSoftware",
@@ -534,3 +534,4 @@
 		"zod-to-ts": "^1.2.0"
 	}
 }
+
