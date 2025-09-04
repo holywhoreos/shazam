@@ -13,8 +13,8 @@
 		}
 	},
 	"chooseProvider": "",
-	"startRouter": "To do its magic, Shazaam needs an API key.",
-	"startCustom": "Or you can bring your provider API key:",
+	"startRouter": "Shazaam needs an API key.",
+	"startCustom": "Or use your provider API key:",
 	"telemetry": {
 		"title": "Help Improve Shazaam",
 		"anonymousTelemetry": "Send anonymous error and usage data to help us fix bugs and improve the extension. No code, prompts, or personal information is ever sent (unless you connect to Shazaam Cloud). See our <privacyLink>privacy policy</privacyLink> for more details.",
