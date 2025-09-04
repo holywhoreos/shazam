@@ -3,6 +3,22 @@
 # Build and package script with cash register sound notification
 # This script runs pnpm run build, then pnpm run vsix, and plays a sound when complete
 
+# Parse command line arguments
+COMMIT_NAME=""
+while [[ $# -gt 0 ]]; do
+    case $1 in
+        -name)
+            COMMIT_NAME="$2"
+            shift 2
+            ;;
+        *)
+            echo "Unknown option: $1"
+            echo "Usage: $0 [-name \"commit message\"]"
+            exit 1
+            ;;
+    esac
+done
+
 echo "Starting build process..."
 
 # Run the build command (suppress verbose output)
@@ -18,8 +34,17 @@ if pnpm run build > /dev/null 2>&1; then
         # Add and commit changes as a save point (skip pre-commit hooks to avoid lint failures)
         echo "💾 Creating save point..."
         COMMIT_TIMESTAMP=$(date '+%Y-%m-%d %H:%M:%S')
-        if git add . && git commit -m "Build save point: $COMMIT_TIMESTAMP" --no-verify > /dev/null 2>&1; then
-            echo "✅ Save point created: $COMMIT_TIMESTAMP"
+        if [ -n "$COMMIT_NAME" ]; then
+            COMMIT_MESSAGE="$COMMIT_NAME"
+        else
+            COMMIT_MESSAGE="Build save point: $COMMIT_TIMESTAMP"
+        fi
+        if git add . && git commit -m "$COMMIT_MESSAGE" --no-verify > /dev/null 2>&1; then
+            if [ -n "$COMMIT_NAME" ]; then
+                echo "✅ Save point created: $COMMIT_NAME"
+            else
+                echo "✅ Save point created: $COMMIT_TIMESTAMP"
+            fi
         else
             echo "ℹ️  No changes to save"
         fi

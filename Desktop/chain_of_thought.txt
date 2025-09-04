@@ -1066,3 +1066,94 @@ Included all key files and their functions:
 - Mode Helper: src/shared/modes.ts (lines ~30, ~50)
 
 DOCUMENTATION STATUS: ✅ COMPLETED - Created easy-to-understand guide for mode switching files
+
+VSIX FILE LOCATION IDENTIFIED - 2025-09-04
+
+✅ COMPLETED TASK:
+Found exactly where build-and-package.sh saves the VSIX file
+Provided simple explanation of the process
+Included exact file path and naming convention
+
+VSIX LOCATION DETAILS:
+- File Path: /home/Agent1/shazam/shazam/bin/
+- File Name: roo-cline-3.25.21.vsix (based on version in package.json)
+- How it works: Script creates bin/ directory and runs vsce package command
+- From package.json line 418: "vsix": "mkdirp ../bin && vsce package --no-dependencies --out ../bin"
+
+STATUS: ✅ COMPLETED - User now knows exactly where to find the built VSIX file
+
+VSIX FILE NAMING CONTROL IDENTIFIED - 2025-09-04
+
+✅ COMPLETED TASK:
+Found the exact file and line that controls VSIX file naming
+
+KEY DISCOVERY:
+The VSIX file naming is controlled by the `vsce package` command in `src/package.json` line 418.
+
+CONTROLLING LINE:
+Line 418 in `src/package.json`:
+```
+"vsix": "mkdirp ../bin && vsce package --no-dependencies --out ../bin",
+```
+
+VSIX NAMING MECHANISM:
+1. **VSCE Command**: `vsce package` automatically generates the VSIX filename based on:
+   - Package name (line 2): "roo-cline"
+   - Publisher (line 5): "RooVeterinaryInc" 
+   - Version (line 6): "3.25.21"
+   
+2. **Resulting Filename**: `roo-cline-3.25.21.vsix` (publisher-name-version format)
+
+3. **Output Location**: Saved to `../bin/` directory (project root `/bin/`)
+
+HOW TO CHANGE VSIX NAME:
+- **Change version**: Modify line 6 ("version" field)
+- **Change name**: Modify line 2 ("name" field) 
+- **Change publisher**: Modify line 5 ("publisher" field)
+
+STATUS: ✅ COMPLETED - User now knows exactly which file and line controls VSIX naming
+BUILD-AND-PACKAGE.SH UNIQUE IDENTIFIER FLAG - 2025-09-04
+
+TASK: Add a flag to ./build-and-package.sh that creates git commits with unique identifiers for easier rollback
+
+CURRENT STATUS:
+- User wants to add a flag to the build script that creates git commits with unique identifiers
+- This will make it easier to roll back if something breaks
+- Need to implement this functionality in the existing build-and-package.sh script
+
+PLAN:
+1. Examine the current build-and-package.sh script to understand its structure
+2. Add a new flag (e.g., --unique-id or --rollback-friendly) to enable unique identifier generation
+3. Modify the git commit logic to include unique identifiers in commit messages
+4. Test the functionality to ensure it works correctly
+5. Update documentation if needed
+
+NEXT STEPS:
+- Read the current build-and-package.sh script
+- Implement the flag functionality
+- Test the changes
+- Document the new feature
+
+PROGRESS STATUS: ⏳ PENDING - Need to examine current script and implement functionality
+BUILD-AND-PACKAGE.SH -NAME FLAG COMPLETED - 2025-09-04
+
+✅ COMPLETED TASK:
+Successfully added -name flag functionality to build-and-package.sh script
+
+IMPLEMENTATION DETAILS:
+- Added command line argument parsing with while loop
+- Added -name flag that accepts a custom commit message
+- Modified git commit logic to use custom name when provided
+- Updated success messages to show the custom commit name
+- Added error handling for unknown arguments
+
+USAGE:
+- Default: ./build-and-package.sh (creates commit with timestamp)
+- With flag: ./build-and-package.sh -name "big changes" (creates commit with "big changes")
+
+SCRIPT CHANGES:
+1. Added argument parsing section at the top of the script
+2. Modified git commit message logic to use custom name when provided
+3. Updated success messages to display the appropriate commit name
+
+STATUS: ✅ COMPLETED - Simple -name flag functionality implemented as requested
