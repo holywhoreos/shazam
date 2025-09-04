@@ -1195,3 +1195,163 @@ NEXT STEPS:
 - Begin with codebase search to identify all instances
 - Create backup strategy
 - Plan replacement approach
+
+FINDING ICON AND IMAGE ASSETS FOR RESKINNING - 2025-09-04
+
+Task: Find all icon and image assets in the codebase for reskinning and replacement
+
+ANALYSIS PLAN:
+- User is forking "roo code" to "shazam" and needs to find all visual assets
+- Working on Ubuntu, need comprehensive search across entire directory
+- Assets include: icons, logos, images, illustrations, favicons
+- Need to identify both file locations and code references
+- Must find all formats: SVG, PNG, JPG, GIF, ICO, WEBP, etc.
+
+SEARCH STRATEGY:
+1. File extension search - find all image files
+2. Directory structure analysis - identify asset directories
+3. Code reference search - find where assets are used
+4. Configuration file search - find asset references in configs
+5. CSS/SCSS search - find background images and icons
+6. TypeScript/JS search - find asset imports and references
+
+PRIORITY AREAS:
+- Logo assets (most visible)
+- UI icons (toolbar, sidebar, buttons)
+- Favicon and app icons
+- Illustrations and marketing images
+- Avatar and user-related images
+
+NEXT STEPS:
+- Begin comprehensive asset search
+- Document findings systematically
+- Provide reskinning recommendations
+
+COMPREHENSIVE ASSET INVENTORY - 2025-09-04
+
+✅ COMPLETED ASSET DISCOVERY:
+
+MAIN ASSETS DIRECTORY STRUCTURE:
+- src/assets/icons/ - Main application icons
+- src/assets/images/ - Application images and illustrations
+- src/assets/codicons/ - VS Code icon font
+- src/assets/vscode-material-icons/ - VS Code material design icons
+- src/assets/docs/ - Documentation assets
+
+ASSETS BY CATEGORY:
+
+🎨 MAIN APPLICATION ICONS (src/assets/icons/):
+1. **icon.png** - Main extension icon (32x32)
+   - Location: src/assets/icons/icon.png
+   - Used in: src/package.json (line 7) - main extension icon
+   - Purpose: VS Code marketplace icon, extension tray icon
+
+2. **icon.svg** - Vector version of main icon
+   - Location: src/assets/icons/icon.svg
+   - Used in: src/package.json (line 59) - activity bar icon
+   - Purpose: Scalable vector icon for UI elements
+
+3. **icon-nightly.png** - Nightly build version
+   - Location: src/assets/icons/icon-nightly.png
+   - Used in: apps/vscode-nightly/package.nightly.json (line 4)
+   - Purpose: Nightly extension build icon
+
+4. **panel_dark.png** - Dark theme panel icon
+   - Location: src/assets/icons/panel_dark.png
+   - Purpose: VS Code panel icon for dark theme
+
+5. **panel_light.png** - Light theme panel icon
+   - Location: src/assets/icons/panel_light.png
+   - Purpose: VS Code panel icon for light theme
+
+🖼️ APPLICATION IMAGES (src/assets/images/):
+1. **roo-logo.svg** - Original Roo logo
+   - Location: src/assets/images/roo-logo.svg
+   - Used in: webview-ui/src/components/account/AccountView.tsx (line 28)
+   - Purpose: Account screen logo display
+
+2. **new-icon.png** - Replacement icon (already added)
+   - Location: src/assets/images/new-icon.png
+   - Used in: webview-ui/src/components/welcome/RooHero.tsx (lines 14, 17, 22)
+   - Purpose: Welcome screen hero icon, main application logo
+
+3. **openrouter.png** - OpenRouter provider logo
+   - Location: src/assets/images/openrouter.png
+   - Purpose: OpenRouter AI service provider branding
+
+4. **requesty.png** - Requesty provider logo
+   - Location: src/assets/images/requesty.png
+   - Purpose: Requesty service provider branding
+
+🎭 VS CODE ASSETS:
+1. **codicons/** - VS Code icon font
+   - Location: src/assets/codicons/codicon.css, codicon.ttf
+   - Purpose: VS Code icon system used throughout the UI
+   - Used in: Multiple components for icons (codicon-{icon-name})
+
+2. **vscode-material-icons/** - Material design icons
+   - Location: src/assets/vscode-material-icons/icons/
+   - Contains: 200+ SVG icons for various file types and technologies
+   - Purpose: File type icons and technology-specific icons
+   - Examples: angular.svg, react.svg, vue.svg, javascript.svg, typescript.svg, etc.
+
+📚 DOCUMENTATION ASSETS:
+1. **demo.gif** - Documentation demo
+   - Location: src/assets/docs/demo.gif
+   - Purpose: Documentation and demonstration materials
+
+🔧 CONFIGURATION ASSET REFERENCES:
+1. **IMAGES_BASE_URI** - Dynamic asset path
+   - Used in: Multiple webview components
+   - Purpose: Base URI for loading images in webview
+   - Set in: src/core/webview/ClineProvider.ts (lines 981, 1054)
+
+📁 ASSET EXCLUSIONS:
+- Listed in: src/.vscodeignore (lines 31-33)
+- Ensures assets are included in VSIX package
+
+🎯 KEY ASSET REFERENCES IN CODE:
+
+WEBVIEW COMPONENTS:
+1. **RooHero.tsx** - Welcome screen hero
+   - Uses: new-icon.png (mask image and img src)
+
+2. **AccountView.tsx** - Account screen
+   - Uses: roo-logo.svg
+
+3. **WelcomeView.tsx** - Welcome screen
+   - Uses: Dynamic provider icons ({provider.slug}.png)
+
+4. **Various components** - Codicon icons
+   - Uses: codicon-{icon-name} classes
+
+PACKAGE CONFIGURATIONS:
+1. **package.json** - Extension manifest
+   - References: assets/icons/icon.png, assets/icons/icon.svg
+
+2. **package.nightly.json** - Nightly build manifest
+   - References: assets/icons/icon-nightly.png
+
+📊 ASSET SUMMARY:
+- Total main assets: 9 core files
+- VS Code material icons: 200+ SVG files
+- Codicon font: 2 files (CSS + TTF)
+- Asset references found: 15+ locations
+- Primary asset directories: 4
+
+STATUS: ✅ COMPLETED - Comprehensive asset inventory documented
+GIT PUSH TO CLOUD GUIDE - 2025-09-04
+
+Task: Provide instructions for pushing current git repository to the cloud using terminal
+
+PLAN:
+1. Check current git status and repository configuration
+2. Verify remote repository setup
+3. Add and commit changes if needed
+4. Push changes to remote repository
+5. Verify the push was successful
+
+NEXT STEPS:
+- Provide step-by-step terminal commands
+- Explain what each command does
+- Include common troubleshooting tips
