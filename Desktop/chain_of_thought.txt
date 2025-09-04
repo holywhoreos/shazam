@@ -1157,3 +1157,41 @@ SCRIPT CHANGES:
 3. Updated success messages to display the appropriate commit name
 
 STATUS: ✅ COMPLETED - Simple -name flag functionality implemented as requested
+SHAZAM TO SHAZAAM REPLACEMENT PLAN - 2025-09-04
+
+Task: Replace every instance of "shazam" with "shazaam" in the entire codebase
+
+ANALYSIS REQUIRED:
+- Need to search the entire codebase for "shazam" (case insensitive)
+- Must identify all files containing "shazam" references
+- Need to distinguish between code identifiers, text content, and configuration
+- Should create a backup before making changes
+- Need to test after changes to ensure nothing breaks
+
+PRIORITY AREAS:
+1. Code identifiers (variable names, function names, class names)
+2. Configuration files (package.json, JSON configs)
+3. Text content (i18n files, documentation, UI text)
+4. File paths and references
+5. Comments and documentation
+
+RISKS TO CONSIDER:
+- Breaking imports and dependencies
+- Affecting external integrations
+- Missing references in build scripts
+- Impact on extension marketplace listings
+- Database migrations if any
+
+EXECUTION PLAN:
+1. Create comprehensive backup of current state
+2. Search entire codebase for "shazam" instances
+3. Categorize findings by type (code vs text vs config)
+4. Replace systematically, starting with least critical areas
+5. Test thoroughly after each batch of changes
+6. Verify build process still works
+7. Check for any missed references
+
+NEXT STEPS:
+- Begin with codebase search to identify all instances
+- Create backup strategy
+- Plan replacement approach
