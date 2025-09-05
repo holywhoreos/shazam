@@ -1,6 +1,6 @@
 import { useCallback, useState } from "react"
 import knuthShuffle from "knuth-shuffle-seeded"
-import { Trans } from "react-i18next"
+// import { Trans } from "react-i18next"  // TODO: Remove this unused import
 import { VSCodeButton, VSCodeLink } from "@vscode/webview-ui-toolkit/react"
 
 import type { ProviderSettings } from "@roo-code/types"
